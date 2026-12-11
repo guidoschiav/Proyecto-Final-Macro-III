@@ -67,8 +67,8 @@ def graficar(ax, soberano, corporativo, modelo):
     ax.set(xlim=(-450, 350), xlabel="Cambio semanal del riesgo país (pb)")
 
 
-def destacar(ax):
-    for (fecha, dia), posicion in zip(fechas_destacadas.items(), [(174, -67), (55, 111)]):
+def destacar(ax, x_noviembre=55):
+    for (fecha, dia), posicion in zip(fechas_destacadas.items(), [(174, -67), (x_noviembre, 111)]):
         punto = (x.loc[fecha], y.loc[fecha])
         etiqueta = f"{dia}  ·  {punto[1]:+.0f} pb"
         ax.scatter(*punto, s=25, color="black", zorder=4)
@@ -107,10 +107,13 @@ fig, ejes = plt.subplots(4, 1, figsize=(7.45, 8.45), sharex=True, sharey=True)
 for letra, ax, (serie, titulo) in zip("ABCD", ejes, [("General", "General"), *sectores]):
     muestra = panel if serie == "General" else comunes
     modelo = principal if serie == "General" else modelos[serie]
+    referencia = ax.axline((0, 0), slope=1, color="0.47", lw=1.1, ls=":", zorder=0)
     graficar(ax, muestra["cambio_EMBI"], muestra["cambio_" + serie], modelo)
     ax.set(ylim=(-155, 155), yticks=[-100, 0, 100], xlabel="")
     rotular(ax, f"{letra}. {titulo}", modelo)
-destacar(ejes[0])
+destacar(ejes[0], x_noviembre=-25)
+ejes[0].legend([ejes[0].lines[-1], referencia], ["Respuesta estimada", "Cambio uno a uno"],
+               loc="upper left", frameon=False, fontsize=10, handlelength=3)
 ejes[-1].set_xlabel("Cambio semanal del riesgo país (pb)")
 fig.supylabel("Cambio semanal del riesgo corporativo (pb)", fontsize=11, x=0.018)
 fig.subplots_adjust(top=0.95, bottom=0.069, left=0.12, right=0.975, hspace=0.35)
