@@ -1,0 +1,22 @@
+modelo,contraste,semanas,pb,ic95_inf,ic95_sup
+General,Suba,122,23.581,11.336,35.825
+General,Baja,122,-18.044,-22.770,-13.319
+General,Asimetría,122,5.536,-8.753,19.826
+Acumulado con rezago,Suba,121,20.327,10.444,30.211
+Acumulado con rezago,Baja,121,-18.221,-30.594,-5.848
+Acumulado con rezago,Asimetría,121,2.106,-13.720,17.932
+General (fechas comunes),Suba,100,24.208,11.503,36.914
+General (fechas comunes),Baja,100,-16.753,-22.279,-11.227
+General (fechas comunes),Asimetría,100,7.455,-7.812,22.722
+Energia (fechas comunes),Suba,100,25.921,13.794,38.047
+Energia (fechas comunes),Baja,100,-17.882,-23.785,-11.978
+Energia (fechas comunes),Asimetría,100,8.039,-6.938,23.016
+Bancos (fechas comunes),Suba,100,14.683,-1.698,31.063
+Bancos (fechas comunes),Baja,100,-18.612,-32.244,-4.981
+Bancos (fechas comunes),Asimetría,100,-3.930,-24.745,16.885
+Otros (fechas comunes),Suba,100,20.562,4.608,36.515
+Otros (fechas comunes),Baja,100,-11.883,-17.800,-5.966
+Otros (fechas comunes),Asimetría,100,8.679,-9.883,27.241
+Sin las dos semanas señaladas,Suba,120,21.562,15.136,27.987
+Sin las dos semanas señaladas,Baja,120,-18.241,-22.669,-13.812
+Sin las dos semanas señaladas,Asimetría,120,3.321,-4.430,11.072

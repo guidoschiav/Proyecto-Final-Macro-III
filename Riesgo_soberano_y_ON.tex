@@ -1,0 +1,205 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=2.2cm,vmargin=2cm]{geometry}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{graphicx,booktabs,amsmath,setspace,hyperref}
+\hypersetup{pdftitle={¿Cuánto del riesgo país llega a las empresas argentinas?},pdfauthor={Guido M. Schiavi},hidelinks}
+\setstretch{1.12}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\makeatletter
+\renewcommand{\@makefnmark}{\hbox{\raise.5ex\hbox{\normalfont\fontsize{6}{7}\selectfont\@thefnmark}}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\enspace}
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-10pt}{5pt}{\normalfont\fontsize{13}{16}\selectfont\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-8pt}{4pt}{\normalfont\fontsize{12}{15}\selectfont\bfseries}}
+\makeatother
+\newcommand{\fuente}[1]{{\footnotesize\setstretch{1}\noindent #1\par}}
+\newcommand{\rotulo}[2]{{\small\setstretch{1}\textbf{#1.} #2\par}}
+\newcommand{\grafico}[4]{\rotulo{#1}{#2}\par{\centering\includegraphics[width=\linewidth,height=3.46in,keepaspectratio]{#3}\par}\fuente{#4}}
+\begin{document}
+\begin{center}
+\setstretch{1}\setlength{\parskip}{0pt}
+{\small UCEMA \enspace$\cdot$\enspace MAE \enspace$\cdot$\enspace Macroeconomía III\par}
+\vspace{10pt}
+{\fontsize{16}{20}\selectfont\bfseries ¿Cuánto del riesgo país llega a las empresas argentinas?\footnote{Usé Codex y el conector de Alphacast para reunir los datos. Con Codex también escribí y ejecuté el código en Python, busqué bibliografía y trabajé en la redacción y edición del paper en \LaTeX.}\par}
+\vspace{9pt}
+Guido M. Schiavi\par
+\vspace{6pt}
+Diciembre de 2026
+\end{center}
+\vspace{6pt}
+\section{Introducción}
+En la semana que terminó el 12 de septiembre de 2025, el riesgo país argentino subió 235 puntos básicos (pb). En la del 20 de noviembre de 2026, subió 230. En el mercado de deuda privada, en cambio, las dos semanas tuvieron poco en común. La primera vez, el rendimiento adicional que los inversores exigían por comprar bonos de empresas argentinas aumentó 15 puntos básicos. La segunda, 110.
+
+Esa diferencia me llevó a preguntar qué podemos inferir sobre la deuda de las empresas cuando leemos que subió el riesgo país. Y, sobre todo, si podemos hacer el razonamiento inverso cuando baja. ¿Una suba de 100 puntos encarece la deuda de las empresas tanto como la abarata una baja de la misma magnitud?
+
+Para responder, comparo semana a semana el riesgo país con el riesgo corporativo argentino. Lo mido con la prima que exigen los inversores por tener obligaciones negociables (ON) en dólares. Alphacast calcula esa prima a partir de los precios de las ON y les da más peso a los títulos de mayor valor de mercado. Repito el ejercicio para empresas de energía, bancos y el resto de los emisores.
+
+En las 122 semanas analizadas, estimo que el rendimiento adicional exigido a las empresas aumentó unos 24 puntos básicos por cada 100 de suba del riesgo país. Ante una baja del mismo tamaño, se redujo unos 18. La diferencia estimada es de 5,5 pb. Hay tanta variación entre semanas que los datos también son compatibles con una reacción igual en ambos sentidos.
+
+\subsection{El riesgo soberano y la deuda de las empresas}
+Un inversor que compra una ON en dólares puede comparar lo que le ofrece la empresa con lo que obtendría por prestarle al Tesoro de Estados Unidos. A ese rendimiento adicional lo llamo \emph{spread}. Una diferencia de un punto porcentual equivale a 100 puntos básicos. Si el spread pasa de 300 a 400 pb, el inversor exige un punto porcentual más por encima de la referencia estadounidense.
+
+¿Por qué cambiaría esa prima si lo que empeoró fue la situación del Estado argentino? Una posible razón es que una empresa puede tener los pesos para pagar una deuda y encontrar dificultades para acceder a los dólares que necesita. Otra es que un fondo que decide reducir su exposición a la Argentina puede vender títulos públicos y privados al mismo tiempo. Al mejorar la situación del país, en cambio, el inversor todavía tiene que decidir si le convence el negocio de cada empresa.
+
+En septiembre de 2025 se ve ese vínculo con claridad. Entre el 5 y el 19, el riesgo país pasó de 906 a 1.456 pb, mientras que el riesgo corporativo pasó de 469 a 546. La figura A1 muestra la trayectoria de ambas series. El Banco Central (2026) también encontró que, durante la tensión electoral, la deuda de empresas argentinas bajo ley internacional se movió menos que la pública.
+
+\clearpage
+\subsection{Antecedentes y diferencias entre sectores}
+¿Hay razones para esperar que las empresas acompañen más las subas que las bajas? Cavallo y Valenzuela (2010) encontraron ese patrón en mercados emergentes. Para América Latina, Grandes, Panigo y Pasquini (2017) mostraron que el riesgo soberano ayuda a explicar los spreads incluso cuando se consideran las características de las empresas y de sus bonos.
+
+El vínculo con el Estado también puede variar de un sector a otro. Como estudia Bocola (2016), una caída del valor de los títulos públicos que tienen los bancos en sus balances puede dificultar su propio financiamiento. Una empresa de energía con ventas al exterior, por su parte, puede contar con dólares propios para pagar su deuda.
+
+En la semana del 19 de septiembre de 2025, el riesgo país subió 316 pb. El spread de las empresas de energía aumentó 70 pb y el de los bancos, apenas 6. Seis semanas después, cuando el riesgo país cayó 419 pb, el de los bancos bajó 134 pb y el de energía, 83. ¿Se repite ese contraste al mirar las demás semanas?
+
+\section{Datos y medición del riesgo corporativo}
+Una empresa puede tener dos bonos en circulación, uno por pocos millones de dólares y otro mucho más grande. Si el spread del primero sube de golpe, ¿cuánto cambió el riesgo del conjunto de la deuda corporativa? Para contestar me interesa cuánto dinero representa cada bono dentro del mercado. Por eso uso la medida de riesgo corporativo argentino que publica Alphacast. En ella, la importancia de cada ON depende de su valor de mercado.
+
+La serie incluye deuda de empresas argentinas a tasa fija pagadera en dólares. Para cada título, Alphacast calcula el margen que hay que sumar a las tasas de los bonos del Tesoro de Estados Unidos de distintos plazos para que los pagos prometidos por la empresa, traídos a valor presente, coincidan con su precio. Ese margen se conoce como \emph{z-spread}. Un aumento puede reflejar dudas sobre el pago, pero también la dificultad para vender la ON cuando se necesita el dinero.
+
+Alphacast revisa la canasta cada mes y limita el peso que pueden tener un bono o un emisor. También acota los spreads extremos antes de calcular el promedio ponderado. Tomo directamente la serie que publica el proveedor. Así, el cambio de una semana a otra recoge tanto los movimientos de los bonos como las variaciones en sus pesos y las entradas o salidas de la canasta. Esto importa particularmente cuando un sector depende de pocos emisores.
+
+\subsection{Riesgo país y cierres semanales}
+Para seguir a la deuda pública uso la serie argentina del EMBI Global Diversified de J.P. Morgan, disponible en Alphacast. Elijo la última rueda local de cada semana según el registro de operaciones de renta fija y tomo el riesgo soberano y el corporativo a esa fecha. En ocho semanas el último día con operaciones fue anterior al viernes. En esos casos, usar un mismo cierre evita que una serie incorpore noticias posteriores a la otra.
+
+El período coincide con la disponibilidad del detalle por título de las ON. El primer cierre es el 2 de agosto de 2024 y el último, el 4 de diciembre de 2026. De los 123 cierres surgen 122 cambios semanales. La serie de Bancos comienza el 3 de enero de 2025. Desde ese cierre puedo calcular 100 cambios semanales para los tres sectores y el agregado. En esas semanas el riesgo país subió 54 veces y bajó 46.
+
+\clearpage
+\section{Subas y bajas del riesgo país por tramo}
+Para calcular cada cambio resto al valor del cierre el de la semana anterior. Así, si el riesgo país pasa de 700 a 760 pb, registro una suba de 60 pb. Una semana en la que pasa de 1.200 a 1.260 pb entra en el mismo grupo. Lo que determina el tramo es cuánto se movió el riesgo país, cualquiera sea su nivel inicial.
+
+La tabla I reúne las 100 semanas con datos para todos los sectores. Primero separo las subas de las bajas del riesgo país. Después agrupo las semanas según el tamaño del movimiento. En cada fila calculo el promedio simple de los cambios semanales de cada serie. La tabla resume los cambios observados, sin usar una regresión.
+
+\rotulo{Tabla I}{Promedios según la variación semanal del riesgo país, en puntos básicos.}
+\begin{center}
+\small\setstretch{1}\setlength{\tabcolsep}{5.2pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{llrrrrrr}
+\toprule
+Tamaño del cambio & Sentido & Semanas & Riesgo país & General & Energía & Bancos & Otros\\
+\midrule
+Menos de 25 & Sube & 21 & $+9,9$ & $-5,3$ & $-4,5$ & $-4,9$ & $-9,1$\\
+             & Baja & 22 & $-11,4$ & $-3,5$ & $-3,0$ & $-0,7$ & $-7,4$\\
+\addlinespace
+25 a menos de 50 & Sube & 17 & $+37,6$ & $+3,2$ & $+3,9$ & $-1,8$ & $+2,3$\\
+                 & Baja & 12 & $-37,3$ & $-3,1$ & $-5,8$ & $-0,9$ & $+7,3$\\
+\addlinespace
+50 a menos de 100 & Sube & 10 & $+65,9$ & $+17,9$ & $+17,6$ & $+15,5$ & $+22,0$\\
+                  & Baja & 7 & $-67,7$ & $-15,3$ & $-16,7$ & $-5,3$ & $-11,4$\\
+\addlinespace
+100 o más & Sube & 6 & $+206,2$ & $+50,2$ & $+54,3$ & $+33,2$ & $+37,3$\\
+          & Baja & 5 & $-245,8$ & $-42,4$ & $-44,0$ & $-53,4$ & $-32,2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\fuente{Nota. La primera columna indica cuánto subió o bajó el EMBI. General es la medida de riesgo corporativo argentino de Alphacast. En cada cierre los bonos pesan según su valor de mercado. Al promediar los cambios, cada semana pesa lo mismo. Elaboración propia con datos de J.P. Morgan y Alphacast.}
+\emph{Interpretación.} Tomemos las subas de 50 a menos de 100 pb. Hubo 10 semanas en ese tramo y el riesgo país subió en promedio 65,9 pb. Los cambios del riesgo corporativo sumaron 179 pb. Al dividir por 10 se obtienen los $+17,9$ pb de la columna General. En las siete semanas de bajas de tamaño parecido, el riesgo corporativo cayó en promedio 15,3 pb.
+
+En Energía, los cambios en ese tramo fueron parecidos en ambas direcciones. El spread subió 17,6 pb y bajó 16,7. En Otros, en cambio, la suba de 22,0 pb casi duplicó la baja de 11,4 pb.
+
+En Bancos llama la atención el último tramo. Cuando el riesgo país subió al menos 100 pb, el spread bancario aumentó 33,2 pb en promedio. Cuando bajó al menos 100 pb, cayó 53,4 pb. Una sola semana explica buena parte de esa diferencia. Si dejamos afuera la caída de 134 pb del 31 de octubre de 2025, el promedio de las otras cuatro bajas es de 33,3 pb.
+
+\subsection{Por qué importa el tamaño del movimiento}
+Incluso dentro de un tramo, las subas y las bajas pueden tener tamaños distintos. En las dos últimas filas de la tabla I, el riesgo país subió en promedio 206,2 pb y bajó 245,8. Si las empresas acompañaran siempre una quinta parte del movimiento, su riesgo habría subido 41 pb y bajado 49. Esa diferencia aparecería aun si reaccionaran por igual en ambos sentidos.
+
+Lo mismo ocurre cuando vuelvo a las 122 semanas disponibles para el agregado. En las 59 subas, el riesgo país aumentó en promedio 48,5 pb y el riesgo corporativo, 7,7. En las 63 bajas, cayeron 56,2 y 10,5 pb, respectivamente. ¿Qué pasa si comparamos una suba de 100 pb con una baja de exactamente 100?
+
+\clearpage
+\section{Estimación y resultados}
+Para hacer esa comparación estimo una regresión por mínimos cuadrados con las 122 observaciones semanales. Llamo $x_t$ al cambio del riesgo país en la semana $t$ e $y_t$ al cambio del riesgo corporativo, ambos en puntos básicos. La ecuación permite que la pendiente sea distinta para las subas y las bajas.
+\begin{equation}
+y_t=\alpha+\beta_{+}\max(x_t,0)+\beta_{-}\min(x_t,0)+u_t .
+\end{equation}
+Cuando el riesgo país sube, solo interviene la pendiente $\beta_{+}$. Cuando baja, solo interviene $\beta_{-}$. Las dos rectas se encuentran en $\alpha$, el cambio corporativo estimado para una semana en la que el riesgo país queda estable. El término $u_t$ recoge lo que la regresión deja sin explicar.
+
+Frente a esa semana de referencia, una suba de 100 pb se asocia con un cambio de $100\beta_{+}$ en el riesgo corporativo y una baja de 100 pb, con $-100\beta_{-}$. Para saber si las subas pesan más, calculo la diferencia entre ambas magnitudes, $100(\beta_{+}-\beta_{-})$. Si las pendientes son iguales, la diferencia es cero.
+
+Para ajustar las rectas uso los datos de cada semana por separado. Por ejemplo, las diez subas de 50 a menos de 100 pb entran como diez puntos distintos. Elijo las dos pendientes y el punto de encuentro de modo que la suma de las distancias verticales al cuadrado entre cada punto y su recta sea lo más chica posible.
+
+Repito la estimación para Energía, Bancos y Otros. Para comparar cada sector con el agregado en las mismas fechas, también vuelvo a estimar la ecuación para el conjunto del mercado con las 100 semanas de la tabla I.
+
+\subsection{La respuesta del riesgo corporativo argentino}
+La pendiente estimada para las subas es 0,236. Por cada 100 pb que sube el riesgo país, el riesgo corporativo aumenta 23,6 pb respecto de una semana de riesgo país estable. Para las bajas, la pendiente es 0,180. Una caída de 100 pb se asocia entonces con una reducción de 18,0 pb. A igual escala se invierte el orden que sugerían los promedios simples.
+
+\rotulo{Tabla II}{Cambio estimado ante una suba o baja de 100 pb del riesgo país.}
+\begin{center}
+\small\setstretch{1}\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{lrrrrr}
+\toprule
+Serie & Semanas & $+100$ pb & $-100$ pb & Brecha & IC 95\% de la brecha\\
+\midrule
+General & 122 & $+23,6$ & $-18,0$ & $+5,5$ & $[-8,8\,;\ 19,8]$\\
+Sin dos semanas & 120 & $+21,6$ & $-18,2$ & $+3,3$ & $[-4,4\,;\ 11,1]$\\
+Acumulado a dos semanas & 121 & $+20,3$ & $-18,2$ & $+2,1$ & $[-13,7\,;\ 17,9]$\\
+\midrule
+General, fechas comunes & 100 & $+24,2$ & $-16,8$ & $+7,5$ & $[-7,8\,;\ 22,7]$\\
+Energía & 100 & $+25,9$ & $-17,9$ & $+8,0$ & $[-6,9\,;\ 23,0]$\\
+Bancos & 100 & $+14,7$ & $-18,6$ & $-3,9$ & $[-24,7\,;\ 16,9]$\\
+Otros & 100 & $+20,6$ & $-11,9$ & $+8,7$ & $[-9,9\,;\ 27,2]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\fuente{Nota. Las respuestas y la brecha se expresan en pb. Una brecha positiva indica que la suba supera a la baja en valor absoluto. La calculo antes de redondear. La segunda fila excluye las semanas del 12/9/2025 y del 20/11/2026. El intervalo de confianza del 95\% usa la covarianza de las dos pendientes y errores estándar de Newey y West (1987) con dos rezagos y corrección por tamaño de muestra. Las últimas cuatro filas usan las mismas fechas.}
+\emph{Interpretación.} La brecha estimada es de 5,5 pb. El intervalo va de $-8,8$ a $+19,8$ pb e incluye el cero. Con estos datos también es posible que el riesgo corporativo acompañe por igual las subas y las bajas del riesgo país.
+
+\clearpage
+\subsection{Resultados por sector}
+\rotulo{Figura I}{Riesgo corporativo y riesgo país. Cambios semanales en puntos básicos.}
+{\centering\includegraphics[width=\linewidth,height=6.88in,keepaspectratio]{figuras/respuesta_por_sector.pdf}\par}
+\fuente{Cada punto representa una semana. El panel A reúne 122 observaciones. Los paneles B, C y D usan las mismas 100 semanas. Las dos rectas de cada panel se estiman juntas. Las flechas indican la respuesta estimada ante una baja o una suba de 100 pb. Los puntos negros señalan las dos semanas de la introducción. Elaboración propia con datos de J.P. Morgan y Alphacast.}
+
+En Energía y Otros, la respuesta estimada es mayor en las subas. Bancos es el único sector en el que la baja es mayor, por 3,9 pb. También es el que tiene el intervalo más amplio. La serie suele reunir apenas cinco emisores y Alphacast advierte sobre su alta concentración en 80 de los 101 cierres.
+
+En la tabla II, los intervalos de los tres sectores incluyen el cero. Cada fila compara las subas y las bajas dentro de un mismo sector. Para afirmar que los bancos reaccionan distinto de las empresas de energía habría que contrastar directamente las pendientes de ambos sectores.
+
+\clearpage
+\section{Robustez de los resultados}
+\subsection{El peso de las dos semanas destacadas}
+En el panel A de la figura I, los dos puntos destacados están casi uno encima del otro. En ambas semanas el riesgo país subió cerca de 230 pb. Sin embargo, el riesgo corporativo subió 15 pb el 12 de septiembre de 2025 y 110 pb el 20 de noviembre de 2026. Un punto quedó por debajo de la recta y el otro por encima.
+
+Al excluir esas dos variaciones y volver a estimar la regresión con las 120 restantes, la respuesta a una suba de 100 pb pasa de 23,6 a 21,6 pb. La reacción a una baja apenas cambia. La brecha se reduce de 5,5 a 3,3 pb (figura A2). Elegí esas semanas al mirar el gráfico, de modo que este ejercicio mide la sensibilidad del resultado a esos dos casos.
+
+\subsection{Sensibilidad al período y al tamaño de los movimientos}
+Sin septiembre y octubre de 2025, quedan 113 observaciones y las respuestas pasan a $+37,9$ y $-13,4$ pb. Si uso solo los 108 movimientos menores a 100 pb en valor absoluto, el orden se invierte. Las pendientes equivalen a $+21,3$ y $-24,0$ pb por cada 100. En este último caso, los 100 pb son una unidad de comparación.
+
+\subsection{La respuesta acumulada en dos semanas}
+Si una ON se negocia poco, una noticia del viernes puede reflejarse en su precio recién la semana siguiente. El problema es que para entonces también hay noticias nuevas.
+
+Después del salto de 316 pb del 19 de septiembre de 2025 vino una baja de 396 pb. El riesgo corporativo primero subió 62 pb y después bajó 88. Si atribuyéramos todo el saldo al salto inicial, diríamos que cayó 26 pb cuando subió el riesgo país. En el medio, el riesgo país había revertido toda la suba y algo más.
+
+Para contemplar ese segundo movimiento, agrego a la regresión las subas y bajas del riesgo país de la semana anterior. Sumo la reacción inicial y la que llega una semana después. Por cada 100 pb de suba aislada, el riesgo corporativo aumenta 20,3 pb en dos semanas. Ante una baja equivalente, cae 18,2 pb. La brecha se achica a 2,1 pb.
+
+\clearpage
+\section{Conclusiones}
+¿Qué nos dice sobre la deuda de una empresa argentina una suba de 100 puntos del riesgo país? Para el conjunto del mercado, la mejor referencia que dejan estas 122 semanas es un aumento de unos 24 pb en la prima que exigen los inversores. Cuando el riesgo país baja en la misma magnitud, la reducción estimada es de 18 pb.
+
+La distinción entre promedios y pendientes cambia la lectura. En las semanas de baja, el riesgo corporativo cayó más de lo que subió en las semanas de suba. Pero también fueron mayores las caídas del riesgo país. Al comparar movimientos del mismo tamaño, las subas parecen pesar algo más. La diferencia se achica si se espera una semana o si se dejan afuera las dos observaciones destacadas. Con esta muestra es difícil afirmar que el mercado castiga más a las empresas cuando el riesgo país sube de lo que las beneficia cuando baja.
+
+El caso de los bancos muestra por qué conviene mirar los datos detrás de los promedios. En las cinco semanas de la muestra sectorial en que el riesgo país bajó al menos 100 pb, el spread bancario cayó 53,4 pb en promedio. Sin una de esas semanas, la caída media fue de 33,3 pb. En una serie con pocos emisores, una diferencia grande entre dos promedios puede depender de un solo episodio.
+
+\subsection*{Alcance de los resultados}
+Las estimaciones describen cómo se movieron los dos riesgos. Una noticia internacional puede cambiar ambos spreads al mismo tiempo. También difieren los plazos de la deuda pública y la privada. Comparar bonos de duración similar y controlar por las condiciones del crédito internacional ayudaría a distinguir esos efectos.
+
+Para entender por qué un banco y una empresa de energía pueden reaccionar de distinta manera, sería útil cruzar los spreads con las tenencias de deuda pública y los ingresos en dólares de cada emisor. Queda además una pregunta sobre la inversión. El análisis cubre bonos que ya cotizan. Para saber cuánto más tuvo que pagar una empresa por financiar un proyecto, habría que estudiar las condiciones de las nuevas emisiones y qué empresas decidieron postergarlas.
+
+\clearpage
+\section*{Apéndice. Evolución de las series y robustez}
+\grafico{Figura A1}{Riesgo país y riesgo corporativo argentino.}{figuras/niveles.pdf}{Cierres semanales de agosto de 2024 a diciembre de 2026. El riesgo país se mide con el EMBI argentino de J.P. Morgan y el riesgo corporativo con la serie de Alphacast ponderada por valor de mercado.}
+\medskip
+\grafico{Figura A2}{La estimación con y sin las dos semanas destacadas.}{figuras/robustez.pdf}{La línea continua corresponde al ajuste con 120 semanas. La línea discontinua reproduce la estimación original de la figura I. Excluí los cambios del 12 de septiembre de 2025 y del 20 de noviembre de 2026 después de calcular las variaciones, para conservar intactas las de las semanas siguientes.}
+\fuente{Fuente de ambas figuras. Elaboración propia con datos de J.P. Morgan y Alphacast.}
+
+\clearpage
+\section*{Referencias}
+\noindent Alphacast (2026). \emph{Argentina Corporate Credit Spreads Indexes}. Series y descripción de la metodología. \href{https://www.alphacast.io/datasets/51144}{Riesgo corporativo argentino} y \href{https://www.alphacast.io/sources/alphacast-47}{catálogo de publicaciones}.\par
+\noindent Banco Central de la República Argentina (2026). \emph{Informe de Estabilidad Financiera}, enero. Recuadro 2, «Títulos públicos en dólares y percepción de riesgo soberano», p. 14. \href{https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/ief0225.pdf\#page=14}{Informe del BCRA}.\par
+\noindent Bocola, L. (2016). The Pass-Through of Sovereign Risk. \emph{Journal of Political Economy}, 124(4), 879--926. \href{https://doi.org/10.1086/686734}{doi:10.1086/686734}.\par
+\noindent Cavallo, E. A. y Valenzuela, P. (2010). The Determinants of Corporate Risk in Emerging Markets: An Option-Adjusted Spread Analysis. \emph{International Journal of Finance \& Economics}, 15(1), 59--74. \href{https://doi.org/10.1002/ijfe.398}{doi:10.1002/ijfe.398}.\par
+\noindent Grandes, M., Panigo, D. T. y Pasquini, R. A. (2017). Corporate Credit Spreads and the Sovereign Ceiling in Latin America. \emph{Emerging Markets Finance and Trade}, 53(5), 1217--1240. \href{https://doi.org/10.1080/1540496X.2016.1174853}{doi:10.1080/1540496X.2016.1174853}.\par
+\noindent Newey, W. K. y West, K. D. (1987). A Simple, Positive Semi-definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix. \emph{Econometrica}, 55(3), 703--708. \href{https://doi.org/10.2307/1913610}{doi:10.2307/1913610}.
+
+\subsection*{Fuentes de datos y reproducibilidad}
+Las series se descargaron en formato CSV desde Alphacast. Para medir el riesgo corporativo argentino usé la columna \texttt{z\_mvtrue\_bps} de las \href{https://www.alphacast.io/datasets/51144}{series de spreads corporativos (51144)} para el agregado, Energía, Bancos y Otros. Para el riesgo soberano tomé la serie de Argentina en el \href{https://www.alphacast.io/datasets/5293}{EMBI Global Diversified de J.P. Morgan (5293)} y la multipliqué por 100 para expresarla en puntos básicos. El registro de \href{https://www.alphacast.io/datasets/41886}{operaciones de renta fija (41886)} permite identificar la última rueda local de cada semana.
+
+El programa \texttt{analisis.py} arma las series semanales y los promedios por tramo. El programa \texttt{estimacion.py} calcula las pendientes, los intervalos de confianza y los ejercicios de sensibilidad. Los nombres de los archivos y los pasos para reproducir las figuras y las tablas se detallan en el README.
+\end{document}
